@@ -4,11 +4,10 @@ module Day02.ProductValidator
 where
 
 isValidProduct :: String -> Bool
-isValidProduct id = 
+isValidProduct id =
   if odd (length id) then True
   else
-    if front == back then False
-    else True
+    front /= back
   where
     sequenceSize = div (length id) 2
     front = take sequenceSize id

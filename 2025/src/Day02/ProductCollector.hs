@@ -1,6 +1,5 @@
 module Day02.ProductCollector where
 
-import Data.List (nub)
 import Data.List.Split (splitOn)
 
 parseProducts :: String -> [String]
