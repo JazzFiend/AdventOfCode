@@ -1,4 +1,4 @@
-module Day02.ProductValidator
+module Day02.ProductValidatorSimple
   ( isValidProduct,
   )
 where

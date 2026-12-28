@@ -1,10 +1,10 @@
-module Day02.ProductValidatorSpec (spec) where
+module Day02.ProductValidatorSimpleSpec (spec) where
 
-import Day02.ProductValidator
+import Day02.ProductValidatorSimple
 import Test.Hspec
 
 spec :: Spec
-spec = describe "Product Validator" $ do
+spec = describe "Product Validator Simple" $ do
   it "should return false for an empty ID" $
     isValidProduct "" `shouldBe` False
   it "should return true for a single digit product id" $

@@ -11,7 +11,8 @@ library
   exposed-modules:
       Day01.CombinationLockWithTracker
       Day02.ProductRangeValidator
-      Day02.ProductValidator
+      Day02.ProductValidatorSimple
+      Day02.ProductValidatorComplex
       Day02.ProductCollector
 
 executable aoc2025
@@ -37,5 +38,6 @@ test-suite aoc2025-test
   other-modules:
       Day01.CombinationLockWithTrackerSpec
       Day02.ProductRangeValidatorSpec
-      Day02.ProductValidatorSpec
+      Day02.ProductValidatorSimpleSpec
+      Day02.ProductValidatorComplexSpec
       Day02.ProductCollectorSpec
