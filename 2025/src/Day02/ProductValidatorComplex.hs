@@ -7,7 +7,7 @@ isValidProduct :: String -> Bool
 isValidProduct id =
   not (null id) && not (any (containsDuplication id) sizesToCheck)
   where
-    maxCheckSize = length id
+    maxCheckSize = length id `div` 2
     sizesToCheck = [1 .. maxCheckSize]
 
 containsDuplication :: String -> Int -> Bool
