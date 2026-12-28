@@ -1,4 +1,7 @@
-module Day02.ProductValidatorComplex where
+module Day02.ProductValidatorComplex
+  ( isValidProduct,
+  )
+where
 
 isValidProduct :: String -> Bool
 isValidProduct productId =

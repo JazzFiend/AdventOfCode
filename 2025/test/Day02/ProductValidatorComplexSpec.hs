@@ -5,11 +5,11 @@ import Test.Hspec
 
 spec :: Spec
 spec = describe "Product Validator Complex" $ do
-  it "should return false for an empty ID" $ 
+  it "should return false for an empty ID" $
     isValidProduct "" `shouldBe` False
-  it "should return true for an ID with no repetition" $ 
+  it "should return true for an ID with no repetition" $
     isValidProduct "123" `shouldBe` True
-  it "should return false for a duplicated number" $ 
+  it "should return false for a duplicated number" $
     isValidProduct "88" `shouldBe` False
   it "should return false for a number duplicated multiple times" $
     isValidProduct "77777" `shouldBe` False

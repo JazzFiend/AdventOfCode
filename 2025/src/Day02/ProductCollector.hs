@@ -1,4 +1,7 @@
-module Day02.ProductCollector where
+module Day02.ProductCollector
+  ( parseProducts,
+  )
+where
 
 import Data.List.Split (splitOn)
 
