@@ -3,32 +3,47 @@ name:           aoc2025
 version:        0.1.0.0
 build-type:     Simple
 
+common warnings
+  ghc-options: -Wall
+
 library
+  import: warnings
   hs-source-dirs:   src
   default-language: Haskell2010
-  build-depends:    base ^>=4.18
+  build-depends:    base >=4.18 && <4.23,
+                    split
   exposed-modules:
-      CombinationLockWithTracker
+      Day01.CombinationLockWithTracker
+      Day02.ProductRangeValidator
+      Day02.ProductValidatorSimple
+      Day02.ProductValidatorComplex
+      Day02.ProductCollector
 
 executable aoc2025
+  import: warnings
   main-is:          Main.hs
   hs-source-dirs:   app
   default-language: Haskell2010
   build-depends:
-      base ^>=4.18
+      base >=4.18 && <4.23
     , aoc2025
 
 test-suite aoc2025-test
+  import: warnings
   type:             exitcode-stdio-1.0
   main-is:          Spec.hs
   hs-source-dirs:   test
   default-language: Haskell2010
   build-depends:
-      base ^>=4.18
+      base >=4.18 && <4.23
     , hspec ^>=2.11
     , QuickCheck ^>=2.14
     , aoc2025
   build-tool-depends:
       hspec-discover:hspec-discover ^>=2.11
   other-modules:
-      CombinationLockWithTrackerSpec
+      Day01.CombinationLockWithTrackerSpec
+      Day02.ProductRangeValidatorSpec
+      Day02.ProductValidatorSimpleSpec
+      Day02.ProductValidatorComplexSpec
+      Day02.ProductCollectorSpec
