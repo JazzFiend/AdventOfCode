@@ -1,14 +1,8 @@
-module Day02.ProductValidatorSimple
-  ( isValidProduct,
-  )
-where
+module Day02.ProductValidatorSimple where
 
 isValidProduct :: String -> Bool
-isValidProduct id =
-  if odd (length id) then True
-  else
-    front /= back
+isValidProduct productId =
+  not (null productId) &&
+  (odd (length productId) || front /= back)
   where
-    sequenceSize = div (length id) 2
-    front = take sequenceSize id
-    back = drop (length id - sequenceSize) id
+    (front, back) = splitAt (length productId `div` 2) productId
