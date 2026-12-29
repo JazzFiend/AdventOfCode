@@ -4,12 +4,10 @@ module Day01.CombinationLockWithTracker
   )
 where
 
-import Data.List (foldl')
-
 data LockState = LockState
-  { position :: Int,
-    zeroCount :: Int,
-    zeroPassCount :: Int
+  { position :: !Int,
+    zeroCount :: !Int,
+    zeroPassCount :: !Int
   }
   deriving (Eq, Show)
 
@@ -20,18 +18,19 @@ runCombination :: [String] -> LockState
 runCombination = foldl' turnDial initialState
 
 turnDial :: LockState -> String -> LockState
-turnDial (LockState position zeroCount zeroPassCount) turn =
-  LockState
+turnDial lockState turn =
+  lockState
     { position = calculatedPosition,
-      zeroCount = zeroCount + zeroCountIncrement,
-      zeroPassCount = zeroPassCount + zeroPassIncrement
+      zeroCount = zeroCount lockState + zeroCountIncrement,
+      zeroPassCount = zeroPassCount lockState + zeroPassIncrement
     }
   where
-    totalPosition = position + parseTurn turn
+    positionLockState = position lockState
+    totalPosition = positionLockState + parseTurn turn
     calculatedPosition = totalPosition `mod` 100
     zeroCountIncrement = fromEnum (calculatedPosition == 0)
     zeroPassIncrement =
-      (if isDoubleZero position totalPosition then -1 else 0) + calculateZeroPasses totalPosition
+      (if isDoubleZero positionLockState totalPosition then -1 else 0) + calculateZeroPasses totalPosition
 
 parseTurn :: String -> Int
 parseTurn ('R' : number) = read number
